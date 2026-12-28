@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operación Nochevieja · Expediente confidencial</title>
+<style>
+:root{--bg:#101114;--panel:#1b1d22;--gold:#e6c477;--red:#a83c36;--muted:#b9b7b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#29272a,#101114 58%);color:#f5f0e5;font-family:Georgia,serif;min-height:100vh;display:grid;place-items:center;padding:22px}
+.card{width:min(560px,100%);background:linear-gradient(145deg,#222329,#15161a);border:1px solid #8e7444;box-shadow:0 18px 60px #0009;padding:30px 26px;position:relative}
+.stamp{display:inline-block;border:2px solid var(--red);color:#e77b70;padding:5px 10px;letter-spacing:3px;font:700 11px Arial;transform:rotate(-3deg)}
+h1{font:700 clamp(25px,6vw,36px) Arial,sans-serif;letter-spacing:1px;color:var(--gold);margin:22px 0 5px}
+.sub{font:12px Arial;letter-spacing:3px;color:var(--muted)}
+.rule{height:1px;background:#76613d;margin:22px 0}
+.label{font:700 11px Arial;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.mission{font-size:21px;line-height:1.45;margin:12px 0}
+.condition{font:14px/1.6 Arial;color:#d3d0c8}
+button{border:0;background:var(--gold);color:#171717;padding:14px 18px;font:700 13px Arial;letter-spacing:1px;cursor:pointer;width:100%;margin-top:18px}
+button.secondary{background:transparent;color:var(--gold);border:1px solid #8e7444}
+.hidden{display:none}.warning{font:12px/1.5 Arial;color:#aaa;margin-top:18px}
+.gift{font:700 27px Arial;color:var(--gold);text-align:center;padding:22px 0}
+.footer{font:10px Arial;letter-spacing:2px;color:#777;text-align:center;margin-top:24px}
+</style></head>
+<body><main class="card">
+<div class="stamp">CONFIDENCIAL</div>
+<h1>OPERACIÓN<br>NOCHEVIEJA</h1><div class="sub">EXPEDIENTE DE AGENTE · ACCESO RESTRINGIDO</div>
+<div class="rule"></div>
+<div id="notfound" class="hidden">Expediente no encontrado. Comprueba el código QR.</div>
+<section id="content" class="hidden">
+<div class="label" id="agent"></div>
+<div class="label" style="margin-top:24px">Tu misión secreta</div>
+<div class="mission" id="mission"></div>
+<div class="condition" id="condition"></div>
+<div class="rule"></div>
+<button class="secondary" id="giftButton">🔒 DESCUBRIR MI RECOMPENSA</button>
+<div id="giftArea" class="hidden"><div class="label" style="text-align:center;margin-top:22px">Recompensa asignada</div><div class="gift" id="gift"></div></div>
+<div class="warning">No enseñes esta pantalla. No reveles tu misión. La organización está observando.</div>
+</section>
+<div class="footer">ARCHIVO CENTRAL · SOLO PARA PERSONAL AUTORIZADO</div>
+</main>
+<script>
+const missions = {
+"01": ["La croqueta infiltrada","Introduce la palabra «croqueta» en tres conversaciones diferentes sin que parezca forzado.","Cuenta tres conversaciones distintas. No vale repetir con la misma persona."],
+"02": ["El astrólogo farsante","Habla del horóscopo e inventa características de al menos tres signos zodiacales. Defiéndelas como si fueran ciertas.","Debes atribuir al menos una característica inventada a cada uno de tres signos."],
+"03": ["El catador repelente","Elige cualquier bebida o plato y haz una crítica gastronómica como si fueras un catador profesional.","Utiliza al menos tres expresiones sofisticadas y mantén el personaje durante 30 segundos."],
+"04": ["El fotógrafo de masas","Consigue hacer una foto de grupo en la que todos imiten exactamente tu postura.","No puedes explicar que esa es tu misión. La foto debe salir y verse la postura."],
+"05": ["El bailarín espontáneo","Consigue que alguien baile contigo sin que haya música de baile ni una razón aparente para hacerlo.","La otra persona debe participar voluntariamente durante unos segundos."],
+"06": ["El periodista deportivo","Narra un acontecimiento cualquiera de la noche como si retransmitieras la final de un Mundial.","Mantén la narración durante al menos 30 segundos."],
+"07": ["La reina de la Navidad","Consigue que suene «All I Want for Christmas Is You», de Mariah Carey.","No puedes pedir directamente que pongan esa canción."],
+"08": ["El gurú de Nochevieja","Convence a alguien para que realice contigo un ritual de fin de año inventado por ti.","La otra persona debe participar de verdad y completar el ritual."],
+"09": ["El inventor de palabras","Introduce una palabra completamente inventada en una conversación y consigue que nadie cuestione su existencia.","Utilízala con naturalidad y consigue que la conversación siga sin que te pidan explicaciones."],
+"10": ["El agente del caos","Consigue que tres personas diferentes brinden contigo por motivos completamente absurdos que tú hayas propuesto.","Cada brindis debe tener un motivo distinto." ]
+};
+const gifts = {"01":"🚀 COHETE","02":"🚀 COHETE","03":"🚀 COHETE","04":"🚀 COHETE","05":"🚀 COHETE + 🚀 SUPERCOHETE","06":"🚀 COHETE","07":"🚀 COHETE","08":"🎁 TARJETA DE RESERVA","09":"🎁 TARJETA DE RESERVA","10":"🎁 TARJETA DE RESERVA"};
+const params=new URLSearchParams(location.search), id=params.get("agente");
+if(missions[id]){document.getElementById("content").classList.remove("hidden");document.getElementById("agent").textContent="AGENTE "+id;document.getElementById("mission").textContent=missions[id][0];document.getElementById("condition").textContent=missions[id][1]+" "+missions[id][2];
+document.getElementById("giftButton").addEventListener("click",()=>{document.getElementById("gift").textContent=gifts[id];document.getElementById("giftArea").classList.remove("hidden");document.getElementById("giftButton").classList.add("hidden");});
+}else{document.getElementById("notfound").classList.remove("hidden");}
+</script></body></html>

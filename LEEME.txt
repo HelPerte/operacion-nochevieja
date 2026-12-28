@@ -1,0 +1,27 @@
+OPERACIÓN NOCHEVIEJA — instrucciones rápidas
+
+CONTENIDO
+- index.html: página individual de cada agente.
+- qr.html: generador de los 10 códigos QR después de publicar la web.
+
+PUBLICAR GRATIS CON NETLIFY DROP
+1. Descomprime este ZIP.
+2. Entra en https://app.netlify.com/drop
+3. Arrastra la carpeta operacion_nochevieja (la carpeta que contiene index.html y qr.html) a la zona de carga.
+4. Netlify publicará la web y te dará una dirección terminada en netlify.app.
+5. Abre esa dirección seguida de /qr.html
+6. Pega la dirección base de tu web y pulsa “GENERAR LOS 10 QR”.
+7. Guarda los PNG e imprímelos en las tarjetas.
+
+REPARTO PRECONFIGURADO
+- Agentes 01 a 07: un cohete cada uno.
+- Agente 05: un cohete y además el supercohete.
+- Agentes 08 a 10: tarjetas de reserva sin premio asignado.
+
+IMPORTANTE SOBRE PRIVACIDAD
+Los QR son enlaces individuales, no contraseñas. Cualquiera que consiga el enlace puede abrir el expediente y pulsar el botón del regalo. Para evitar que se descubran antes de tiempo, reparte los QR de forma privada y pide que no compartan capturas ni enlaces. La recompensa está oculta en la pantalla, pero no es un sistema de seguridad real: no uses aquí información sensible.
+
+La revelación del regalo es manual: cada participante pulsa el botón cuando tú des la señal. La página no bloquea técnicamente el acceso por hora.
+
+NOTA
+Puedes cambiar la asignación del supercohete editando el objeto “gifts” dentro de index.html, antes de publicar. Deja un solo agente con “COHETE + SUPERCOHETE”.

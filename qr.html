@@ -1,0 +1,12 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Generador de QR · Operación Nochevieja</title>
+<style>
+body{font-family:Arial,sans-serif;background:#111;color:#eee;padding:24px}.wrap{max-width:900px;margin:auto}h1{color:#e6c477}.hint{color:#bbb;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:24px}.qr{background:#fff;color:#111;padding:14px;text-align:center;border-radius:8px}.qr canvas,.qr img{display:block;margin:10px auto}.qr b{font-size:13px}.qr small{word-break:break-all}.qr button{margin:5px;padding:8px 10px;cursor:pointer}
+input{width:min(600px,100%);padding:12px;font-size:15px}.top{background:#202127;padding:18px;border:1px solid #806b43}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head><body><div class="wrap"><h1>OPERACIÓN NOCHEVIEJA · GENERADOR DE QR</h1>
+<div class="top"><p class="hint">Después de publicar esta carpeta en Netlify, pega aquí la dirección que te haya asignado (por ejemplo, https://tu-juego.netlify.app). Se crearán los 10 QR individuales. Imprime esta página o guarda cada QR como imagen.</p>
+<input id="base" placeholder="https://tu-juego.netlify.app"><button onclick="make()">GENERAR LOS 10 QR</button></div><div id="grid" class="grid"></div></div>
+<script>
+function make(){let base=document.getElementById('base').value.trim().replace(/\/$/,'');if(!/^https?:\/\//.test(base)){alert('Pega primero la dirección completa de tu web publicada.');return}
+let grid=document.getElementById('grid');grid.innerHTML='';for(let i=1;i<=10;i++){let id=String(i).padStart(2,'0'),url=base+'/index.html?agente='+id;let box=document.createElement('div');box.className='qr';box.innerHTML='<b>AGENTE '+id+'</b><div id="q'+id+'"></div><small>'+url+'</small><br><button onclick="downloadQR(\\'q'+id+'\\',\\'QR-agente-'+id+'.png\\')">Guardar PNG</button>';grid.appendChild(box);new QRCode(document.getElementById('q'+id),{text:url,width:150,height:150});}}
+function downloadQR(id,name){let el=document.getElementById(id),img=el.querySelector('img'),canvas=el.querySelector('canvas'),a=document.createElement('a');a.href=img?img.src:canvas.toDataURL('image/png');a.download=name;a.click()}
+</script></body></html>
